@@ -351,10 +351,10 @@ struct SvarvMotorConfig
     float encoder_offset = 0.0f; ///< [rad]
     bool encoder_reversed = false;
 
-    // PID controllers
-    SvarvPID position_pid = SvarvPID(20.0f, 0.0f, 0.0f, 20.0f);
-    SvarvPID velocity_pid = SvarvPID(0.5f, 10.0f, 0.0f, 12.0f);
-    SvarvPID current_pid = SvarvPID(3.0f, 300.0f, 0.0f, 12.0f);
+    // PID controllers (initialized to zero - must be configured per motor)
+    SvarvPID position_pid;
+    SvarvPID velocity_pid;
+    SvarvPID current_pid;
 
     // Safety limits
     float velocity_limit = 15.0f;    ///< [rad/s]
